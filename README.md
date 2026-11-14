@@ -73,18 +73,17 @@ The content pipeline scripts are meant to be triggered by Make webhooks, but
 you can run `creatomate_render.py` directly for testing — see the docstring
 at the top of the file.
 
-## Status / what's left
+## Status and roadmap
 
-- [x] Facebook + Discord publishing
-- [x] LinkedIn publishing (rate-limited, see note in publisher)
-- [x] Booking + cancellation flow
-- [ ] Follow-up emails currently fire on a flat 24h delay, want to make this
-      configurable per client tier
-- [ ] No retry queue yet if Creatomate render fails mid-job — currently just
-      logs and gives up, need to fix this before it's actually production safe
+**Done**
+- Facebook and Discord publishing
+- LinkedIn publishing, rate-limited to stay within API quotas (see the publisher module)
+- Booking and cancellation flow
 
-## Notes to self
+**Next**
+- Make the follow-up email delay configurable per client tier (currently a flat 24 hours)
+- Add a retry queue for Creatomate renders that fail mid-job (currently logged and skipped). This is the main gap before production use
 
-Make scenario IDs and webhook secrets are NOT in this repo. See `.env.example`
-for what needs to be set. Don't commit a real `.env`, I already did that once
-and had to rotate every key.
+## Configuration and secrets
+
+Make scenario IDs, webhook secrets and API keys are **not** stored in this repository. Copy `.env.example` to `.env` and fill in your own values. `.env` is git-ignored and must never be committed.
